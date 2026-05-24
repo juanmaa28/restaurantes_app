@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\RestaurantesApp.Payments.Application\RestaurantesApp.Payments.Application.csproj" />
+    <ProjectReference Include="..\..\Delivery\RestaurantesApp.Delivery.Application\RestaurantesApp.Delivery.Application.csproj" />
+  </ItemGroup>
+
+</Project>

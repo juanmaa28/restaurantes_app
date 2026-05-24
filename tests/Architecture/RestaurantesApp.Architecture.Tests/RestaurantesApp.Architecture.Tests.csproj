@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- References all assemblies to test architectural rules -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\BuildingBlocks\RestaurantesApp.BuildingBlocks\RestaurantesApp.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\..\..\src\Catalog\RestaurantesApp.Catalog.Domain\RestaurantesApp.Catalog.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\Catalog\RestaurantesApp.Catalog.Application\RestaurantesApp.Catalog.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\Catalog\RestaurantesApp.Catalog.Infrastructure\RestaurantesApp.Catalog.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\Ordering\RestaurantesApp.Ordering.Domain\RestaurantesApp.Ordering.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\Ordering\RestaurantesApp.Ordering.Application\RestaurantesApp.Ordering.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\Ordering\RestaurantesApp.Ordering.Infrastructure\RestaurantesApp.Ordering.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\Payments\RestaurantesApp.Payments.Domain\RestaurantesApp.Payments.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\Payments\RestaurantesApp.Payments.Application\RestaurantesApp.Payments.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\Payments\RestaurantesApp.Payments.Infrastructure\RestaurantesApp.Payments.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\Delivery\RestaurantesApp.Delivery.Domain\RestaurantesApp.Delivery.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\Delivery\RestaurantesApp.Delivery.Application\RestaurantesApp.Delivery.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\Delivery\RestaurantesApp.Delivery.Infrastructure\RestaurantesApp.Delivery.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\Identity\RestaurantesApp.Identity.Domain\RestaurantesApp.Identity.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\Identity\RestaurantesApp.Identity.Application\RestaurantesApp.Identity.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\Identity\RestaurantesApp.Identity.Infrastructure\RestaurantesApp.Identity.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="FluentAssertions" />
+    <PackageReference Include="coverlet.collector" />
+  </ItemGroup>
+
+</Project>

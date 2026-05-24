@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\RestaurantesApp.Notifications.Application\RestaurantesApp.Notifications.Application.csproj" />
+  </ItemGroup>
+
+</Project>

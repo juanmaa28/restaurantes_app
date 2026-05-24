@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\RestaurantesApp.Ordering.Application\RestaurantesApp.Ordering.Application.csproj" />
+    <!-- In-memory cross-context client uses Catalog's read port directly -->
+    <ProjectReference Include="..\..\Catalog\RestaurantesApp.Catalog.Application\RestaurantesApp.Catalog.Application.csproj" />
+    <!-- Handles Delivery integration events to drive order status -->
+    <ProjectReference Include="..\..\Delivery\RestaurantesApp.Delivery.Application\RestaurantesApp.Delivery.Application.csproj" />
+  </ItemGroup>
+
+</Project>

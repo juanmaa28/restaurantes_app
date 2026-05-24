@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\RestaurantesApp.Notifications.Domain\RestaurantesApp.Notifications.Domain.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\RestaurantesApp.BuildingBlocks\RestaurantesApp.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\..\Ordering\RestaurantesApp.Ordering.Application\RestaurantesApp.Ordering.Application.csproj" />
+    <ProjectReference Include="..\..\Payments\RestaurantesApp.Payments.Application\RestaurantesApp.Payments.Application.csproj" />
+    <ProjectReference Include="..\..\Delivery\RestaurantesApp.Delivery.Application\RestaurantesApp.Delivery.Application.csproj" />
+  </ItemGroup>
+
+</Project>

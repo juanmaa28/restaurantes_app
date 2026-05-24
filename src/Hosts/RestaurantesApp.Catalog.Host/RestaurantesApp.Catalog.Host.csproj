@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <UserSecretsId>restaurantes-catalog</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\RestaurantesApp.BuildingBlocks\RestaurantesApp.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\..\Catalog\RestaurantesApp.Catalog.Api\RestaurantesApp.Catalog.Api.csproj" />
+    <ProjectReference Include="..\..\Catalog\RestaurantesApp.Catalog.Application\RestaurantesApp.Catalog.Application.csproj" />
+    <ProjectReference Include="..\..\Catalog\RestaurantesApp.Catalog.Infrastructure\RestaurantesApp.Catalog.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Serilog.AspNetCore" />
+  </ItemGroup>
+
+</Project>

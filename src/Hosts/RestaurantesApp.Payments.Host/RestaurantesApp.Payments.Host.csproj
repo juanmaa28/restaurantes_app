@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <UserSecretsId>restaurantes-payments</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\RestaurantesApp.BuildingBlocks\RestaurantesApp.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\..\Payments\RestaurantesApp.Payments.Api\RestaurantesApp.Payments.Api.csproj" />
+    <ProjectReference Include="..\..\Payments\RestaurantesApp.Payments.Application\RestaurantesApp.Payments.Application.csproj" />
+    <ProjectReference Include="..\..\Payments\RestaurantesApp.Payments.Infrastructure\RestaurantesApp.Payments.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Serilog.AspNetCore" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,167 @@
+name: restaurantes-app
+
+services:
+  # ---------------- Infrastructure ----------------
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: restaurantes-rabbitmq
+    ports:
+      - "5672:5672"     # AMQP
+      - "15672:15672"   # Management UI
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+    networks:
+      - restaurantes-network
+
+  # ---------------- Microservices ----------------
+  identity-api:
+    build:
+      context: .
+      dockerfile: src/Hosts/RestaurantesApp.Identity.Host/Dockerfile
+    image: restaurantes/identity-api
+    container_name: restaurantes-identity-api
+    ports:
+      - "8085:8085"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      RabbitMQ__HostName: rabbitmq
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - restaurantes-network
+    restart: unless-stopped
+
+  catalog-api:
+    build:
+      context: .
+      dockerfile: src/Hosts/RestaurantesApp.Catalog.Host/Dockerfile
+    image: restaurantes/catalog-api
+    container_name: restaurantes-catalog-api
+    ports:
+      - "8081:8081"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      RabbitMQ__HostName: rabbitmq
+      RemoteAuth__IdentityServiceUrl: http://identity-api:8085
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      identity-api:
+        condition: service_started
+    networks:
+      - restaurantes-network
+    restart: unless-stopped
+
+  ordering-api:
+    build:
+      context: .
+      dockerfile: src/Hosts/RestaurantesApp.Ordering.Host/Dockerfile
+    image: restaurantes/ordering-api
+    container_name: restaurantes-ordering-api
+    ports:
+      - "8082:8082"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      RabbitMQ__HostName: rabbitmq
+      RemoteAuth__IdentityServiceUrl: http://identity-api:8085
+      Services__Catalog: http://catalog-api:8081
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      identity-api:
+        condition: service_started
+      catalog-api:
+        condition: service_started
+    networks:
+      - restaurantes-network
+    restart: unless-stopped
+
+  payments-api:
+    build:
+      context: .
+      dockerfile: src/Hosts/RestaurantesApp.Payments.Host/Dockerfile
+    image: restaurantes/payments-api
+    container_name: restaurantes-payments-api
+    ports:
+      - "8083:8083"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      RabbitMQ__HostName: rabbitmq
+      RemoteAuth__IdentityServiceUrl: http://identity-api:8085
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      identity-api:
+        condition: service_started
+    networks:
+      - restaurantes-network
+    restart: unless-stopped
+
+  delivery-api:
+    build:
+      context: .
+      dockerfile: src/Hosts/RestaurantesApp.Delivery.Host/Dockerfile
+    image: restaurantes/delivery-api
+    container_name: restaurantes-delivery-api
+    ports:
+      - "8084:8084"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      RabbitMQ__HostName: rabbitmq
+      RemoteAuth__IdentityServiceUrl: http://identity-api:8085
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      identity-api:
+        condition: service_started
+    networks:
+      - restaurantes-network
+    restart: unless-stopped
+
+  notifications-worker:
+    build:
+      context: .
+      dockerfile: src/Hosts/RestaurantesApp.Notifications.Worker/Dockerfile
+    image: restaurantes/notifications-worker
+    container_name: restaurantes-notifications-worker
+    environment:
+      DOTNET_ENVIRONMENT: Production
+      RabbitMQ__HostName: rabbitmq
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - restaurantes-network
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: .
+      dockerfile: src/Hosts/RestaurantesApp.Gateway/Dockerfile
+    image: restaurantes/gateway
+    container_name: restaurantes-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+    depends_on:
+      - catalog-api
+      - ordering-api
+      - payments-api
+      - delivery-api
+      - identity-api
+    networks:
+      - restaurantes-network
+    restart: unless-stopped
+
+networks:
+  restaurantes-network:
+    driver: bridge
+    name: restaurantes-network

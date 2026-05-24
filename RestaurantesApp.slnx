@@ -1,0 +1,85 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/RestaurantesApp.BuildingBlocks/RestaurantesApp.BuildingBlocks.csproj" />
+  </Folder>
+  <Folder Name="/src/Catalog/">
+    <Project Path="src/Catalog/RestaurantesApp.Catalog.Api/RestaurantesApp.Catalog.Api.csproj" />
+    <Project Path="src/Catalog/RestaurantesApp.Catalog.Application/RestaurantesApp.Catalog.Application.csproj" />
+    <Project Path="src/Catalog/RestaurantesApp.Catalog.Domain/RestaurantesApp.Catalog.Domain.csproj" />
+    <Project Path="src/Catalog/RestaurantesApp.Catalog.Infrastructure/RestaurantesApp.Catalog.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Delivery/">
+    <Project Path="src/Delivery/RestaurantesApp.Delivery.Api/RestaurantesApp.Delivery.Api.csproj" />
+    <Project Path="src/Delivery/RestaurantesApp.Delivery.Application/RestaurantesApp.Delivery.Application.csproj" />
+    <Project Path="src/Delivery/RestaurantesApp.Delivery.Domain/RestaurantesApp.Delivery.Domain.csproj" />
+    <Project Path="src/Delivery/RestaurantesApp.Delivery.Infrastructure/RestaurantesApp.Delivery.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Host/">
+    <Project Path="src/Host/RestaurantesApp.Host/RestaurantesApp.Host.csproj" />
+  </Folder>
+  <Folder Name="/src/Hosts/">
+    <Project Path="src/Hosts/RestaurantesApp.Catalog.Host/RestaurantesApp.Catalog.Host.csproj" />
+    <Project Path="src/Hosts/RestaurantesApp.Ordering.Host/RestaurantesApp.Ordering.Host.csproj" />
+    <Project Path="src/Hosts/RestaurantesApp.Payments.Host/RestaurantesApp.Payments.Host.csproj" />
+    <Project Path="src/Hosts/RestaurantesApp.Delivery.Host/RestaurantesApp.Delivery.Host.csproj" />
+    <Project Path="src/Hosts/RestaurantesApp.Identity.Host/RestaurantesApp.Identity.Host.csproj" />
+    <Project Path="src/Hosts/RestaurantesApp.Notifications.Worker/RestaurantesApp.Notifications.Worker.csproj" />
+    <Project Path="src/Hosts/RestaurantesApp.Gateway/RestaurantesApp.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/src/Notifications/">
+    <Project Path="src/Notifications/RestaurantesApp.Notifications.Domain/RestaurantesApp.Notifications.Domain.csproj" />
+    <Project Path="src/Notifications/RestaurantesApp.Notifications.Application/RestaurantesApp.Notifications.Application.csproj" />
+    <Project Path="src/Notifications/RestaurantesApp.Notifications.Infrastructure/RestaurantesApp.Notifications.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Identity/">
+    <Project Path="src/Identity/RestaurantesApp.Identity.Api/RestaurantesApp.Identity.Api.csproj" />
+    <Project Path="src/Identity/RestaurantesApp.Identity.Application/RestaurantesApp.Identity.Application.csproj" />
+    <Project Path="src/Identity/RestaurantesApp.Identity.Domain/RestaurantesApp.Identity.Domain.csproj" />
+    <Project Path="src/Identity/RestaurantesApp.Identity.Infrastructure/RestaurantesApp.Identity.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Ordering/">
+    <Project Path="src/Ordering/RestaurantesApp.Ordering.Api/RestaurantesApp.Ordering.Api.csproj" />
+    <Project Path="src/Ordering/RestaurantesApp.Ordering.Application/RestaurantesApp.Ordering.Application.csproj" />
+    <Project Path="src/Ordering/RestaurantesApp.Ordering.Domain/RestaurantesApp.Ordering.Domain.csproj" />
+    <Project Path="src/Ordering/RestaurantesApp.Ordering.Infrastructure/RestaurantesApp.Ordering.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Payments/">
+    <Project Path="src/Payments/RestaurantesApp.Payments.Api/RestaurantesApp.Payments.Api.csproj" />
+    <Project Path="src/Payments/RestaurantesApp.Payments.Application/RestaurantesApp.Payments.Application.csproj" />
+    <Project Path="src/Payments/RestaurantesApp.Payments.Domain/RestaurantesApp.Payments.Domain.csproj" />
+    <Project Path="src/Payments/RestaurantesApp.Payments.Infrastructure/RestaurantesApp.Payments.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/Architecture/">
+    <Project Path="tests/Architecture/RestaurantesApp.Architecture.Tests/RestaurantesApp.Architecture.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Catalog/">
+    <Project Path="tests/Catalog/RestaurantesApp.Catalog.Application.Tests/RestaurantesApp.Catalog.Application.Tests.csproj" />
+    <Project Path="tests/Catalog/RestaurantesApp.Catalog.Domain.Tests/RestaurantesApp.Catalog.Domain.Tests.csproj" />
+    <Project Path="tests/Catalog/RestaurantesApp.Catalog.Infrastructure.Tests/RestaurantesApp.Catalog.Infrastructure.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Delivery/">
+    <Project Path="tests/Delivery/RestaurantesApp.Delivery.Application.Tests/RestaurantesApp.Delivery.Application.Tests.csproj" />
+    <Project Path="tests/Delivery/RestaurantesApp.Delivery.Domain.Tests/RestaurantesApp.Delivery.Domain.Tests.csproj" />
+    <Project Path="tests/Delivery/RestaurantesApp.Delivery.Infrastructure.Tests/RestaurantesApp.Delivery.Infrastructure.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Identity/">
+    <Project Path="tests/Identity/RestaurantesApp.Identity.Application.Tests/RestaurantesApp.Identity.Application.Tests.csproj" />
+    <Project Path="tests/Identity/RestaurantesApp.Identity.Domain.Tests/RestaurantesApp.Identity.Domain.Tests.csproj" />
+    <Project Path="tests/Identity/RestaurantesApp.Identity.Infrastructure.Tests/RestaurantesApp.Identity.Infrastructure.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Integration/">
+    <Project Path="tests/Integration/RestaurantesApp.Integration.Tests/RestaurantesApp.Integration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Ordering/">
+    <Project Path="tests/Ordering/RestaurantesApp.Ordering.Application.Tests/RestaurantesApp.Ordering.Application.Tests.csproj" />
+    <Project Path="tests/Ordering/RestaurantesApp.Ordering.Domain.Tests/RestaurantesApp.Ordering.Domain.Tests.csproj" />
+    <Project Path="tests/Ordering/RestaurantesApp.Ordering.Infrastructure.Tests/RestaurantesApp.Ordering.Infrastructure.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Payments/">
+    <Project Path="tests/Payments/RestaurantesApp.Payments.Application.Tests/RestaurantesApp.Payments.Application.Tests.csproj" />
+    <Project Path="tests/Payments/RestaurantesApp.Payments.Domain.Tests/RestaurantesApp.Payments.Domain.Tests.csproj" />
+    <Project Path="tests/Payments/RestaurantesApp.Payments.Infrastructure.Tests/RestaurantesApp.Payments.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>

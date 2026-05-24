@@ -1,0 +1,25 @@
+# Development overrides: more verbose logging, ASPNETCORE_ENVIRONMENT=Development
+services:
+  catalog-api:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+  ordering-api:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+  payments-api:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+  delivery-api:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+  notifications-worker:
+    environment:
+      DOTNET_ENVIRONMENT: Development
+
+  gateway:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
